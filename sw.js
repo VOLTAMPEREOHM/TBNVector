@@ -1,5 +1,5 @@
-// 터빈 밸런싱 및 이력관리 프로그램 Rev. 3.0.4 (제작 Mr. Cho, 2026-12-11)
-const CACHE = 'tbn-balancing-v3.0.4';
+// 터빈 밸런싱 및 이력관리 프로그램 Rev. 3.1.5 (제작 Mr. Cho, 2026-12-14)
+const CACHE = 'tbn-balancing-v3.1.5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
