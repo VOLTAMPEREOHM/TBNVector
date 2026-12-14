@@ -1,5 +1,5 @@
-// 오프라인 사용을 위한 간단한 서비스 워커: 앱 파일은 네트워크 우선, 실패하면 저장본 사용
-const CACHE = 'tbn-vector-v1';
+// 터빈 밸런싱 및 이력관리 프로그램 Rev. 3.0.4 (제작 Mr. Cho, 2026-12-11)
+const CACHE = 'tbn-balancing-v3.0.4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -11,11 +11,10 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const cacheable = url.origin === location.origin || url.hostname === 'cdnjs.cloudflare.com' || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com');
-  if (!cacheable) return;
+  if (url.origin !== location.origin) return;
   e.respondWith(
     fetch(req).then(res => {
-      if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
   );
